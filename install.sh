@@ -1,15 +1,15 @@
 #!/bin/zsh
-# Installs (or updates) the Mic Pause menu bar app for this macOS user
+# Installs (or updates) the Mic Music Pause menu bar app for this macOS user
 # (macOS 14.2+) and starts it at login. "Quit" in its menu stops it until
 # the next login or until it is opened from ~/Applications; a crash restarts it.
 # Run from this directory: zsh install.sh   Remove: zsh install.sh --remove
 set -eu
 HERE="${0:A:h}"
-LABEL=io.github.ainurminibaev.mic-pause
-NAME="Mic Pause"
+LABEL=io.github.ainurminibaev.mac-mic-music-pause
+NAME="Mic Music Pause"
 APP="$HOME/Applications/$NAME.app"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
-LOG="$HOME/Library/Logs/mic-pause.log"
+LOG="$HOME/Library/Logs/mac-mic-music-pause.log"
 stop() {
   launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
   pkill -f "$APP/Contents/MacOS/" 2>/dev/null || true
@@ -22,7 +22,7 @@ command -v swiftc >/dev/null || { echo "swiftc not found: run xcode-select --ins
 command -v media-control >/dev/null || { echo "media-control not found: run brew install media-control" >&2; exit 1; }
 
 BUILD="$(mktemp -d)"; trap 'rm -rf "$BUILD"' EXIT
-swiftc -O "$HERE/MicPause.swift" -o "$BUILD/app"
+swiftc -O "$HERE/MicMusicPause.swift" -o "$BUILD/app"
 stop
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "${PLIST:h}" "${LOG:h}"
@@ -35,7 +35,7 @@ cat > "$APP/Contents/Info.plist" <<X
   <key>CFBundleDisplayName</key><string>$NAME</string>
   <key>CFBundleExecutable</key><string>$NAME</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.0.0</string>
+  <key>CFBundleShortVersionString</key><string>1.0.1</string>
   <key>LSUIElement</key><true/>
 </dict></plist>
 X

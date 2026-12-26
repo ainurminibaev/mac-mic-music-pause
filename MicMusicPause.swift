@@ -2,7 +2,7 @@
 // microphone, and resumes it afterwards. Only what this service paused is resumed.
 // It reads which process uses audio input; it never opens the microphone itself.
 // A menu bar app without a Dock icon. Apps to ignore:
-//   defaults write io.github.ainurminibaev.mic-pause IgnoredApps -array com.example.app
+//   defaults write io.github.ainurminibaev.mac-mic-music-pause IgnoredApps -array com.example.app
 //   --list   print processes using audio and exit
 import AppKit
 import CoreAudio
@@ -74,7 +74,7 @@ func player() -> (app: String, playing: Bool)? {
   return (app, info["playing"] as? Bool ?? false)
 }
 
-let queue = DispatchQueue(label: "mic-pause")
+let queue = DispatchQueue(label: "mac-mic-music-pause")
 var recording = false { didSet { let now = recording; DispatchQueue.main.async { show(recording: now) } } }
 var paused: String?, pendingStop: DispatchWorkItem?
 var watched = Set<AudioObjectID>()
@@ -128,22 +128,29 @@ final class Menu: NSObject {
 let app = NSApplication.shared
 app.setActivationPolicy(.accessory)
 let target = Menu()
+// A new item goes to the far left, where a full menu bar hides it. On the first
+// launch ask for a place near the clock; later the user's own placement is kept.
+let positionKey = "NSStatusItem Preferred Position main"
+if UserDefaults.standard.object(forKey: positionKey) == nil {
+  UserDefaults.standard.set(300, forKey: positionKey)
+}
 let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+item.autosaveName = "main"
 let state = NSMenuItem(title: "", action: nil, keyEquivalent: "")
 func show(recording: Bool) {
   let name = recording ? "pause.circle.fill" : "music.note"
-  let image = NSImage(systemSymbolName: name, accessibilityDescription: "Mic Pause")
+  let image = NSImage(systemSymbolName: name, accessibilityDescription: "Mic Music Pause")
   image?.isTemplate = true
   item.button?.image = image
   if image == nil { item.button?.title = recording ? "Ⅱ" : "♪" }
   state.title = recording
     ? text("Microphone in use — music paused", "Микрофон включён — музыка на паузе")
-    : text("Mic Pause: waiting for the microphone", "Mic Pause: жду включения микрофона")
+    : text("Mic Music Pause: waiting for the microphone", "Mic Music Pause: жду включения микрофона")
 }
 let menu = NSMenu()
 menu.addItem(state)
 menu.addItem(.separator())
-let quit = NSMenuItem(title: text("Quit Mic Pause", "Завершить Mic Pause"), action: #selector(Menu.quit), keyEquivalent: "q")
+let quit = NSMenuItem(title: text("Quit Mic Music Pause", "Завершить Mic Music Pause"), action: #selector(Menu.quit), keyEquivalent: "q")
 quit.target = target
 menu.addItem(quit)
 item.menu = menu

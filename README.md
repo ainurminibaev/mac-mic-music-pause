@@ -1,4 +1,4 @@
-# Mic Pause
+# Mic Music Pause
 
 A tiny macOS menu bar app: when any app starts using the microphone, your music
 pauses; when the microphone is free again, the music continues.
@@ -21,8 +21,8 @@ Tools (`xcode-select --install`). The app is built on your Mac.
 
 ```sh
 brew install media-control
-git clone https://github.com/ainurminibaev/mic-pause.git
-cd mic-pause
+git clone https://github.com/ainurminibaev/mac-mic-music-pause.git
+cd mac-mic-music-pause
 zsh install.sh
 ```
 
@@ -30,18 +30,19 @@ Update: `git pull && zsh install.sh`. Remove: `zsh install.sh --remove`.
 
 ## If an app keeps the microphone open all the time
 
-The music would stay paused. See which app it is in `~/Library/Logs/mic-pause.log`
-and ignore it, then quit and reopen Mic Pause:
+The music would stay paused. See which app it is in `~/Library/Logs/mac-mic-music-pause.log`
+and ignore it, then quit and reopen Mic Music Pause:
 
 ```sh
-defaults write io.github.ainurminibaev.mic-pause IgnoredApps -array com.example.app
+defaults write io.github.ainurminibaev.mac-mic-music-pause IgnoredApps -array com.example.app
 ```
 
 ## Limits
 
-macOS exposes one "Now Playing" app at a time, so only that player is paused.
+- A full menu bar hides icons that do not fit. Hold ⌘ and drag the icon to move it.
+- macOS exposes one "Now Playing" app at a time, so only that player is paused.
 
 ## Credits
 
 Playback is controlled by [media-control](https://github.com/ungive/media-control)
-(BSD-3-Clause), installed separately. Mic Pause is under the [MIT license](LICENSE).
+(BSD-3-Clause), installed separately. Mic Music Pause is under the [MIT license](LICENSE).
